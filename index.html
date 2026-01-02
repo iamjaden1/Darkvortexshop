@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DarkVortex Shop — Free Fire Top-up</title>
+<style>
+:root{
+  --accent: #ffb347;
+  --glow: rgba(255,179,71,0.15);
+  --card-bg: rgba(255,255,255,0.04);
+  --card-hover: rgba(255,255,255,0.07);
+  --max-width: 1100px;
+}
+
+html,body{height:100%; margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+
+body{
+  margin: 0;
+  padding: 0;
+  background: url("background1.jpg") center/cover no-repeat fixed;
+  animation: floatBg 18s infinite alternate ease-in-out;
+  color: #fff;
+  display:flex;
+  justify-content:center;
+  padding:28px 18px;
+  -webkit-font-smoothing:antialiased;
+}
+
+@keyframes floatBg {
+  0% { background-position: center 0px; filter: brightness(0.75); }
+  50% { background-position: center 40px; filter: brightness(0.95); }
+  100% { background-position: center -40px; filter: brightness(0.78); }
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(3px);
+  pointer-events: none;
+  z-index:0;
+}
+
+.site { width:100%; max-width: var(--max-width); z-index:1; padding: 22px; box-sizing:border-box; }
+
+header{ display:flex; align-items:center; gap:18px; }
+header img{ height:68px; display:block; }
+.brand{ display:flex; flex-direction:column; justify-content:center; }
+.brand h1{ margin:0; font-size:20px; letter-spacing:1px; color:#fff; }
+.brand p{ margin:2px 0 0 0; opacity:0.85; font-size:13px; color:#dbefff; }
+
+main{ margin-top:18px; background: rgba(255,255,255,0.03); border-radius:14px; padding:20px; box-shadow:0 6px 30px rgba(0,0,0,0.6); }
+
+.top-row{ display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.slogan h2{ margin:0; font-size:20px; letter-spacing:0.6px; }
+.slogan span{ color:#dbefff; opacity:0.95; font-size:13px; }
+
+.uid-area{ display:flex; gap:10px; align-items:center; margin-top:6px; }
+.uid-area input{
+  padding:12px 14px; font-size:15px; border-radius:10px; 
+  border:2px solid black; background: rgba(0,0,0,0.0); color: #fff; outline:none; width:220px; 
+}
+.uid-area input::placeholder{ color: #fff; }
+
+.first-time-wrapper{
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:14px;
+  cursor:pointer;
+  user-select:none;
+}
+
+.first-time-wrapper input[type="checkbox"]{
+  width:16px;
+  height:16px;
+  cursor:pointer;
+}
+
+.grid{ margin-top:18px; display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:16px; }
+
+.card{ background: var(--card-bg); border-radius:12px; padding:12px; text-align:center; transition: transform .18s ease, box-shadow .18s ease, border-color .18s; border: 1px solid transparent; cursor:pointer; display:flex; flex-direction:column; justify-content:center; gap:10px; min-height:170px; }
+.card img{ width:96px; margin:0 auto; display:block; transform: translateY(-4px); }
+.amount{ font-weight:700; color: var(--accent); font-size:16px; }
+.price{ color: #dbefff; font-size:14px; opacity:0.95; }
+
+.card:hover{ transform: translateY(-8px); box-shadow: 0 10px 28px rgba(0,0,0,0.6), 0 0 30px var(--glow); background: var(--card-hover); }
+.card.selected{ border:1.5px solid rgba(255,179,71,0.95); box-shadow:0 14px 36px rgba(0,0,0,0.7), 0 0 40px rgba(255,179,71,0.08); transform:translateY(-10px) scale(1.01); }
+
+.bottom{ margin-top:18px; display:flex; flex-direction:column; gap:10px; position: relative; }
+.purchase{ background: linear-gradient(90deg,#ffb347,#ff7b47); color:#06121c; font-weight:800; padding:14px 22px; border-radius:12px; border:none; cursor:pointer; box-shadow:0 8px 30px rgba(255,123,71,0.12); }
+
+.note{ color:#dbefff; font-size:13px; max-width:420px; line-height:1.5; }
+
+.proxy-box{
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 2px solid black;
+  color: #fff;
+  max-width:420px;
+}
+
+.proxy-box h3{ color: lightblue; margin:0 0 6px 0; }
+.proxy-box p{ margin:0; font-size:13px; line-height:1.5; color: #fff; }
+
+@media (max-width:520px){ .uid-area input{ width:160px; } header img{ height:56px; } }
+
+</style>
+</head>
+<body>
+
+<div class="site">
+  <header>
+    <img src="image1.jpg" alt="DarkVortex Shop Logo">
+    <div class="brand">
+      <h1>DarkVortex Shop</h1>
+      <p>Official — Fast Free Fire Top-ups</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="top-row">
+      <div class="slogan">
+        <h2>Get Diamonds Instantly</h2>
+        <span>Pick a pack, confirm your UID, then press Purchase.</span>
+      </div>
+      <div class="uid-area">
+        <input id="uid" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Enter Free Fire UID">
+      </div>
+    </div>
+
+    <label class="first-time-wrapper">
+      <input type="checkbox" id="firstTimeCheckbox"> First-time Top-up
+    </label>
+
+    <!-- DIAMOND PACKS -->
+    <div class="grid" id="packGrid">
+      <div class="card" data-amount="50" data-extra="10" data-price="900"><img src="images2.jpg"><div class="amount">50+10 Diamonds</div><div class="price">₦900</div></div>
+      <div class="card" data-amount="100" data-extra="20" data-price="1800"><img src="images2.jpg"><div class="amount">100+20 Diamonds</div><div class="price">₦1,800</div></div>
+      <div class="card" data-amount="310" data-extra="62" data-price="5200"><img src="image3.jpg"><div class="amount">310+62 Diamonds</div><div class="price">₦5,200</div></div>
+      <div class="card" data-amount="520" data-extra="104" data-price="7600"><img src="image3.jpg"><div class="amount">520+104 Diamonds</div><div class="price">₦7,600</div></div>
+      <div class="card" data-amount="1060" data-extra="212" data-price="15200"><img src="Image4.jpg"><div class="amount">1060+212 Diamonds</div><div class="price">₦15,200</div></div>
+      <div class="card" data-amount="2180" data-extra="436" data-price="30200"><img src="Image4.jpg"><div class="amount">2180+436 Diamonds</div><div class="price">₦30,200</div></div>
+      <div class="card" data-amount="5600" data-extra="1120" data-price="73000"><img src="Image4.jpg"><div class="amount">5600+1120 Diamonds</div><div class="price">₦73,000</div></div>
+    </div>
+
+    <!-- DEVICE SENSITIVITY PACKS -->
+    <div class="grid" id="sensitivityGrid" style="margin-top:30px; align-items:center;">
+      <div style="grid-column: 1 / -1; display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+        <img src="Sensi1.png" alt="Device Sensitivity" style="width:90px; height:90px;">
+        <h2 style="color: lightblue; margin:0;">Device Sensitivity Packages</h2>
+      </div>
+      <div class="card" data-device="Android" data-price="1500">
+        <img src="android1.png" alt="Android">
+        <div class="amount">Android</div>
+        <div class="price">₦1,500</div>
+      </div>
+      <div class="card" data-device="iOS" data-price="2000">
+        <img src="ios1.jpg" alt="iOS">
+        <div class="amount">iOS</div>
+        <div class="price">₦2,000</div>
+      </div>
+      <div class="card" data-device="PC" data-price="4000">
+        <img src="pc1.jpg" alt="Pc">
+        <div class="amount">PC</div>
+        <div class="price">₦4,000</div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div id="purchaseWrapper" style="position:relative; width:100%; display:flex; flex-direction:column; gap:10px;">
+        <button class="purchase" id="purchaseBtn">Purchase</button>
+
+        <div class="note">
+          <b>Note:</b><br>
+          If your diamonds are not delivered within <b>3 minutes</b> after payment,or you haven't received a WhatsApp message about the purchase of a device sensitive 
+          please contact our <b>WhatsApp Customer Care</b> immediately:<br>
+          <b>09058245440</b>
+        </div>
+
+        <div class="proxy-box">
+          <h3>Proxy Accounts</h3>
+          <p><b>Available on request.</b> Contact our customer care for pricing and availability.<br>
+          <b>Phone:</b> 09137780139</p>
+        </div>
+      </div>
+
+      <!-- POPUP HOVERING ABOVE PURCHASE BUTTON -->
+      <div id="paymentPopup" style="
+        display:none;
+        position: absolute;
+        bottom: 60px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 320px;
+        background: #0b2a4a;
+        padding: 20px;
+        border-radius: 14px;
+        color: #fff;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+        z-index: 10;
+      ">
+        <span id="closePopup" style="
+          position: absolute;
+          top: 10px;
+          right: 12px;
+          font-size: 22px;
+          cursor: pointer;
+        ">&times;</span>
+
+        <h3 style="margin-top:0; color:lightblue;">Payment Summary</h3>
+
+        <pre id="paymentInfo" style="
+          white-space: pre-wrap;
+          background: rgba(255,255,255,0.06);
+          padding: 10px;
+          border-radius: 6px;
+          font-size: 14px;
+          margin-bottom: 10px;
+        "></pre>
+
+        <p style="font-size:13px;opacity:0.9; line-height:1.5;">
+          Send payment to:
+        </p>
+
+        <div id="bankDetails" style="
+          background: rgba(255,255,255,0.06);
+          padding: 10px;
+          border-radius: 8px;
+          font-size: 14px;
+          margin-bottom: 10px;
+        ">
+          <b>Bank:</b> OPAY<br>
+          <b>Account Number:</b> 9058245440<br>
+          <b>Account Name:</b> Olaide Silifat Ibrahim
+        </div>
+
+        <button id="copyBankBtn" style="
+          width:100%;
+          padding:12px;
+          border:none;
+          border-radius:10px;
+          background: linear-gradient(90deg,#ffb347,#ff7b47);
+          font-weight:700;
+          cursor:pointer;
+        ">Copy Bank Details</button>
+
+        <p style="font-size:12px;opacity:0.85;margin-top:10px;">
+          <b>Important:</b> When making the transfer, please type your <b>UID for Diamond TopUps and WhatsApp number for sensi</b> in the
+          <i>“What is this payment for?/refrence/remark”</i> section of the bank app.  
+          Payments without UID may delay delivery,and same applies to that of WhatsApp number.<b>Thank you for understanding .</b>
+        </p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  let selectedCard = null;
+  const firstTimeCheckbox = document.getElementById('firstTimeCheckbox');
+
+  // Select a card
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => {
+      if(selectedCard) selectedCard.classList.remove('selected');
+      card.classList.add('selected');
+      selectedCard = card;
+    });
+  });
+
+  // Purchase button logic
+  document.getElementById('purchaseBtn').addEventListener('click', () => {
+    const uid = document.getElementById('uid').value.trim();
+    if(!uid){
+      alert("Please enter your Free Fire UID.");
+      return;
+    }
+    if(!selectedCard){
+      alert("Please select a package.");
+      return;
+    }
+
+    let packageText = "";
+    let priceText = "";
+
+    // Diamond top-ups
+    if(selectedCard.hasAttribute("data-amount")){
+      let baseAmount = parseInt(selectedCard.getAttribute("data-amount"));
+      let extra = parseInt(selectedCard.getAttribute("data-extra"));
+      let price = parseInt(selectedCard.getAttribute("data-price"));
+
+      if(firstTimeCheckbox.checked){
+        packageText = `${baseAmount}+${baseAmount} Diamonds`;
+        // Update price for first time
+        switch(baseAmount){
+          case 50: price = 1200; break;
+          case 100: price = 2200; break;
+          case 310: price = 5500; break;
+          case 520: price = 8000; break;
+          case 1060: price = 16500; break;
+          case 2180: price = 32000; break;
+          case 5600: price = 75500; break;
+        }
+      }else{
+        packageText = `${baseAmount}+${extra} Diamonds`;
+      }
+      priceText = `₦${price.toLocaleString()}`;
+    } 
+    // Device sensitivity
+    else if(selectedCard.hasAttribute("data-device")){
+      const device = selectedCard.getAttribute("data-device");
+      const price = selectedCard.getAttribute("data-price");
+      packageText = device;
+      priceText = `₦${parseInt(price).toLocaleString()}`;
+    }
+
+    let summary = `PRODUCT: ${selectedCard.hasAttribute("data-amount") ? "Diamond Top-up":"Device Sensitivity"}\nPACKAGE: ${packageText}\nPRICE: ${priceText}\nUID: ${uid}`;
+
+    document.getElementById("paymentInfo").textContent = summary;
+    document.getElementById("paymentPopup").style.display = "block";
+  });
+
+  // Close popup
+  document.getElementById("closePopup").addEventListener('click', () => {
+    document.getElementById("paymentPopup").style.display = "none";
+  });
+
+  // Copy bank details
+  document.getElementById("copyBankBtn")?.addEventListener("click", () => {
+    const text = 
+`Bank: OPAY
+Account Number: 9058245440
+Account Name: Olaide Silifat Ibrahim`;
+
+    navigator.clipboard.writeText(text).then(() => {
+      alert("Bank details copied successfully ✅");
+    });
+  });
+
+});
+</script>
+
+</body>
+</html>
